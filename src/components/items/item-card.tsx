@@ -15,6 +15,12 @@ interface ItemCardProps {
   showAddToCart?: boolean;
 }
 
+function toNum(v: string | number | null | undefined): number | null | undefined {
+  if (v === null || v === undefined || v === "") return v === "" ? null : (v as null | undefined);
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
 export function ItemCard({ item, showAddToCart = true }: ItemCardProps) {
   const addItem = useCartStore((s) => s.addItem);
   const toggleWish = useWishlistStore((s) => s.toggle);
@@ -60,14 +66,14 @@ export function ItemCard({ item, showAddToCart = true }: ItemCardProps) {
       thumbnailUrl: item.thumbnailUrl,
       regularPrice: Number(item.regularPrice),
       extendedPrice: Number(item.extendedPrice),
-      salePriceRegular: item.salePriceRegular,
-      salePriceExtended: item.salePriceExtended,
+      salePriceRegular: toNum(item.salePriceRegular),
+      salePriceExtended: toNum(item.salePriceExtended),
       authorUsername: item.author?.username,
       categorySlug: item.category?.slug,
       categoryName: item.category?.name,
-      ratingAvg: item.ratingAvg,
-      ratingCount: item.ratingCount,
-      salesCount: item.salesCount,
+      ratingAvg: toNum(item.ratingAvg) ?? 0,
+      ratingCount: toNum(item.ratingCount) ?? 0,
+      salesCount: toNum(item.salesCount) ?? 0,
     });
     setWishlisted((w) => !w);
   };
